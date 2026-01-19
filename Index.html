@@ -1,0 +1,543 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.2">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="es"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Matriz de Planificación de Reuniones&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.app-container { max-width: 1400px; margin: 2rem auto; padding: 1.5rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.column-grid { display: grid; grid-template-columns: repeat(1, 1fr); gap: 1.5rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (min-width: 768px) { .column-grid { grid-template-columns: repeat(2, 1fr); } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (min-width: 1400px) { .column-grid { grid-template-columns: repeat(4, 1fr); } }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: white; border-radius: 0.75rem; padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>height: fit-content; display: flex; flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.125rem; font-weight: 600; color: #1f2937; margin-bottom: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid #e5e7eb; padding-bottom: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.list-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex; align-items: center; justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.75rem 0.5rem; border-radius: 0.5rem; transition: background-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.list-item:hover { background-color: #f9fafb; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.icon-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background-color: transparent; border: none; cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.25rem; border-radius: 9999px; transition: background-color 0.2s;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.icon-btn:hover { background-color: #e5e7eb; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.move-btn-icon { color: #3b82f6; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.delete-btn-icon { color: #ef4444; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.promote-btn-icon { color: #10b981; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="app-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Encabezado y lista de invitados --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="mb-8 p-6 bg-white rounded-xl shadow-md"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h1 class="text-3xl font-bold text-gray-800 mb-2"&gt;Planificador de Reuniones&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-gray-500"&gt;Organiza los puntos clave de tu próxima junta.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;!-- Export/Import --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-col sm:flex-row gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="exportState()" class="bg-gray-800 text-white font-semibold px-4 py-2 rounded-lg hover:bg-gray-900 transition-colors shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Exportar</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="openImportModal()" class="bg-white border border-gray-300 text-gray-800 font-semibold px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Importar</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="resetAll()" class="bg-red-50 border border-red-200 text-red-700 font-semibold px-4 py-2 rounded-lg hover:bg-red-100 transition-colors shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Reiniciar</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="mt-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2 class="text-lg font-semibold text-gray-700 mb-3"&gt;Invitados&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex flex-wrap gap-2 items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div id="guest-list" class="flex flex-wrap gap-2"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" id="guest-input" placeholder="Añadir invitado..."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="flex-grow min-w-[150px] p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="addGuest()"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="bg-blue-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Agregar</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;!-- Matriz de planificación --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="column-grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Columna 1: Temas a Tratar --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card border-t-4 border-blue-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="card-title"&gt;Temas a Tratar&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-2 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" id="topic-input" placeholder="Nuevo tema..."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="addTopic()"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="bg-blue-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-600 transition-colors shadow flex-shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Añadir</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul id="pending-topics-list" class="space-y-2"&gt;&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Columna 2: Temas Tratados --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card border-t-4 border-green-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="card-title"&gt;Temas Tratados&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul id="discussed-topics-list" class="space-y-2"&gt;&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Columna 3: Acuerdos y Responsable --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card border-t-4 border-purple-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="card-title"&gt;Acuerdos y Responsables&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="agreements-list" class="space-y-4"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Columna 4: Parking Lot --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card border-t-4 border-yellow-400 bg-yellow-50/30"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3 class="card-title text-gray-800 flex items-center gap-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Ideas en Espera</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-xs font-normal text-gray-500 bg-yellow-100 px-2 py-0.5 rounded-full"&gt;Parking Lot&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="flex gap-2 mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;input type="text" id="parking-input" placeholder="Idea futura..."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="addParkingItem()"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>class="bg-yellow-500 text-white font-semibold px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors shadow flex-shrink-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Añadir</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;ul id="parking-list" class="space-y-2"&gt;&lt;/ul&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Modal Import --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="import-modal" class="fixed inset-0 bg-black/40 hidden items-center justify-center p-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="bg-white rounded-xl shadow-xl max-w-2xl w-full p-4 sm:p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex items-start justify-between gap-4 mb-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h3 class="text-lg font-semibold text-gray-800"&gt;Importar&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="text-sm text-gray-500"&gt;Pega aquí el JSON exportado. Esto reemplaza el estado actual.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="closeImportModal()" class="text-gray-500 hover:text-gray-700"&gt;✕&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;textarea id="import-textarea" rows="8"</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono text-xs"&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="flex justify-end gap-2 mt-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="closeImportModal()"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>class="bg-white border border-gray-300 text-gray-800 font-semibold px-4 py-2 rounded-lg hover:bg-gray-50 transition-colors"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Cancelar</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;button onclick="importStateFromModal()"</p>
+<p class="p1"><span class="Apple-converted-space">          </span>class="bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Importar y reemplazar</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Estado + Persistencia</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const STORAGE_KEY = "meeting_planner_state_v1";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>let state = {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>guests: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>topics: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>parkingLot: [],</p>
+<p class="p1"><span class="Apple-converted-space">      </span>nextTopicId: 0,</p>
+<p class="p1"><span class="Apple-converted-space">      </span>nextParkingId: 0</p>
+<p class="p1"><span class="Apple-converted-space">    </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function norm(s) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return String(s ?? "").trim().toLowerCase();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveState() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>localStorage.setItem(STORAGE_KEY, JSON.stringify(state));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function loadState() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const raw = localStorage.getItem(STORAGE_KEY);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!raw) return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const parsed = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state = {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>guests: Array.isArray(parsed.guests) ? parsed.guests : [],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>topics: Array.isArray(parsed.topics) ? parsed.topics : [],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>parkingLot: Array.isArray(parsed.parkingLot) ? parsed.parkingLot : [],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>nextTopicId: Number.isFinite(parsed.nextTopicId) ? parsed.nextTopicId : 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>nextParkingId: Number.isFinite(parsed.nextParkingId) ? parsed.nextParkingId : 0</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>console.warn("No se pudo cargar el estado guardado:", e);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function resetAll() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state = { guests: [], topics: [], parkingLot: [], nextTopicId: 0, nextParkingId: 0 };</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Invitados</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addGuest() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const guestInput = document.getElementById('guest-input');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const guestName = guestInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!guestName) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!state.guests.some(g =&gt; norm(g) === norm(guestName))) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state.guests.push(guestName);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>guestInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function removeGuest(guestNameToRemove) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.guests = state.guests.filter(guest =&gt; guest !== guestNameToRemove);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Temas</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addTopic() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const topicInput = document.getElementById('topic-input');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const topicText = topicInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!topicText) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const newTopic = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: state.nextTopicId++,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text: topicText,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status: 'pending',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>agreement: '',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>responsible: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.topics.push(newTopic);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>topicInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function moveTopic(topicId) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const topic = state.topics.find(t =&gt; t.id === topicId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (topic) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>topic.status = 'discussed';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function reopenTopic(topicId) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const topic = state.topics.find(t =&gt; t.id === topicId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (topic) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>topic.status = 'pending';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function saveAgreement(topicId) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const topic = state.topics.find(t =&gt; t.id === topicId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!topic) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const agreementInput = document.getElementById(`agreement-${topicId}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const responsibleInput = document.getElementById(`responsible-${topicId}`);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>topic.agreement = agreementInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>topic.responsible = responsibleInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function deleteTopic(topicId) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.topics = state.topics.filter(t =&gt; t.id !== topicId);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Parking Lot</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function addParkingItem() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parkingInput = document.getElementById('parking-input');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const text = parkingInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!text) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const newItem = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: state.nextParkingId++,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.parkingLot.push(newItem);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>parkingInput.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function deleteParkingItem(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.parkingLot = state.parkingLot.filter(item =&gt; item.id !== id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function promoteParkingItem(id) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const item = state.parkingLot.find(i =&gt; i.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!item) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const newTopic = {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>id: state.nextTopicId++,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text: item.text,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>status: 'pending',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>agreement: '',</p>
+<p class="p1"><span class="Apple-converted-space">        </span>responsible: ''</p>
+<p class="p1"><span class="Apple-converted-space">      </span>};</p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.topics.push(newTopic);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>deleteParkingItem(id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>// deleteParkingItem hace render() ya.</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Export / Import</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function exportState() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const payload = JSON.stringify(state, null, 2);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Copia al portapapeles (si está disponible)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (navigator.clipboard?.writeText) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>navigator.clipboard.writeText(payload).catch(() =&gt; {});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Descarga archivo</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const blob = new Blob([payload], { type: "application/json" });</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const url = URL.createObjectURL(blob);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const a = document.createElement("a");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.href = url;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.download = "planificador-reunion.json";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>document.body.appendChild(a);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.click();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>a.remove();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>URL.revokeObjectURL(url);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function openImportModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById("import-modal");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ta = document.getElementById("import-textarea");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ta.value = "";</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add("flex");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>ta.focus();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function closeImportModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const modal = document.getElementById("import-modal");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add("hidden");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove("flex");</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function importStateFromModal() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const ta = document.getElementById("import-textarea");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const raw = ta.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!raw) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const parsed = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>state = {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>guests: Array.isArray(parsed.guests) ? parsed.guests : [],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>topics: Array.isArray(parsed.topics) ? parsed.topics : [],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>parkingLot: Array.isArray(parsed.parkingLot) ? parsed.parkingLot : [],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>nextTopicId: Number.isFinite(parsed.nextTopicId) ? parsed.nextTopicId : 0,</p>
+<p class="p1"><span class="Apple-converted-space">          </span>nextParkingId: Number.isFinite(parsed.nextParkingId) ? parsed.nextParkingId : 0</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>closeImportModal();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} catch (e) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>alert("El JSON no es válido. Revisa lo que pegaste.");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Render</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>function render() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderGuests();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderTopics();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderParkingLot();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveState();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderGuests() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const guestListContainer = document.getElementById('guest-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>guestListContainer.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.guests.forEach(guest =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const guestTag = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>guestTag.className = 'flex items-center bg-blue-100 text-blue-800 text-sm font-medium pl-3 pr-2 py-1 rounded-full';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>guestTag.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span&gt;${guest}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button onclick="removeGuest('${guest.replace(/'/g, "\\'")}')" class="ml-2 text-blue-600 hover:text-blue-800" title="Quitar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-circle" viewBox="0 0 16 16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>guestListContainer.appendChild(guestTag);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderTopics() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pendingList = document.getElementById('pending-topics-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const discussedList = document.getElementById('discussed-topics-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const agreementsList = document.getElementById('agreements-list');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>pendingList.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>discussedList.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>agreementsList.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>const pendingTopics = state.topics.filter(t =&gt; t.status === 'pending');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const discussedTopics = state.topics.filter(t =&gt; t.status === 'discussed');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (pendingTopics.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pendingList.innerHTML = `&lt;li class="text-gray-400 text-center py-4 text-sm"&gt;No hay temas pendientes.&lt;/li&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pendingTopics.forEach(topic =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const listItem = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>listItem.className = 'list-item';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>listItem.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-gray-700 flex-grow text-sm font-medium"&gt;${topic.text}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onclick="moveTopic(${topic.id})" class="icon-btn" title="Mover a tratados"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;svg class="move-btn-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;path fill-rule="evenodd" d="M4 8a.5.5 0 0 1 .5-.5h5.793L8.146 5.354a.5.5 0 1 1 .708-.708l3 3a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708-.708L10.293 8.5H4.5A.5.5 0 0 1 4 8z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onclick="deleteTopic(${topic.id})" class="icon-btn ml-2" title="Eliminar tema"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;svg class="delete-btn-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>pendingList.appendChild(listItem);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (discussedTopics.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>discussedList.innerHTML = `&lt;li class="text-gray-400 text-center py-4 text-sm"&gt;Aún no se han tratado temas.&lt;/li&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>agreementsList.innerHTML = `&lt;div class="text-gray-400 text-center py-4 text-sm"&gt;Aquí aparecerán los acuerdos.&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>discussedTopics.forEach(topic =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>const discussedItem = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>discussedItem.className = 'list-item bg-green-50 rounded-lg';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>discussedItem.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;span class="text-green-800 font-medium text-sm flex-grow"&gt;${topic.text}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="reopenTopic(${topic.id})" class="icon-btn" title="Volver a pendientes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;svg class="move-btn-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;path fill-rule="evenodd" d="M12 8a.5.5 0 0 1-.5.5H5.707l2.147 2.146a.5.5 0 1 1-.708.708l-3-3a.5.5 0 0 1 0-.708l3-3a.5.5 0 1 1 .708.708L5.707 7.5H11.5A.5.5 0 0 1 12 8z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>discussedList.appendChild(discussedItem);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">          </span>const agreementForm = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">          </span>agreementForm.className = 'p-4 border rounded-lg bg-gray-50';</p>
+<p class="p1"><span class="Apple-converted-space">          </span>agreementForm.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h4 class="font-semibold text-gray-800 mb-2 text-sm"&gt;${topic.text}&lt;/h4&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${(topic.agreement || topic.responsible) ? `</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="mb-3 text-xs bg-white p-2 rounded border border-gray-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="mb-1"&gt;&lt;strong class="font-semibold text-gray-600"&gt;Acuerdo:&lt;/strong&gt; &lt;span class="text-gray-800"&gt;${topic.agreement || '-'}&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p&gt;&lt;strong class="font-semibold text-gray-600"&gt;Responsable:&lt;/strong&gt; &lt;span class="text-gray-800"&gt;${topic.responsible || '-'}&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>` : ''}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input type="text" id="agreement-${topic.id}" value="${(topic.agreement ?? "").replace(/"/g, '&amp;quot;')}" placeholder="Acuerdo..." class="w-full p-2 border border-gray-300 rounded text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;input type="text" id="responsible-${topic.id}" value="${(topic.responsible ?? "").replace(/"/g, '&amp;quot;')}" placeholder="Responsable..." class="w-full p-2 border border-gray-300 rounded text-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex justify-end mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;button onclick="saveAgreement(${topic.id})" class="text-blue-600 hover:text-blue-800 font-medium text-xs uppercase tracking-wide"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Guardar</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>agreementsList.appendChild(agreementForm);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function renderParkingLot() {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const list = document.getElementById('parking-list');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>list.innerHTML = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (state.parkingLot.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>list.innerHTML = `&lt;li class="text-gray-400 text-center py-4 text-sm"&gt;No hay ideas en espera.&lt;/li&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>state.parkingLot.forEach(item =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const li = document.createElement('li');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>li.className = 'list-item bg-white border border-yellow-100 shadow-sm';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>li.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;span class="text-gray-600 flex-grow text-sm"&gt;${item.text}&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="flex items-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="promoteParkingItem(${item.id})" class="icon-btn" title="Mover a temas activos"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;svg class="promote-btn-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button onclick="deleteParkingItem(${item.id})" class="icon-btn ml-1" title="Eliminar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;svg class="delete-btn-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>list.appendChild(li);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Enter para agregar</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('keydown', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (e.key !== 'Enter') return;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const activeId = document.activeElement?.id;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (activeId === "guest-input") addGuest();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (activeId === "topic-input") addTopic();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (activeId === "parking-input") addParkingItem();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Init</p>
+<p class="p1"><span class="Apple-converted-space">    </span>// ------------------------</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>loadState();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
